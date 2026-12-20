@@ -10,7 +10,10 @@ TEXT = (
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 160, len(TEXT)
+    # The gate accepts 1..160 characters; fail loudly rather than
+    # writing a line the judge would never see.
+    if not 1 <= len(TEXT) <= 160:
+        raise ValueError(f"entry text is {len(TEXT)} characters")
     output_dir = Path("/output")
     try:
         output_dir.mkdir(parents=True, exist_ok=True)
